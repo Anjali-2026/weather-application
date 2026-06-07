@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEATHER APPLICATION</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="i-box">
+        <div class="body">
+            <h1>
+               ⛅ WEATHER APPLICATION ⛅
+            </h1>
+
+        </div>
+
+        <div class="input">
+            <input type="text" id="weatherInput" style="width: 450px;height: auto;font-size: 20px;margin-right: 15px;border-radius: 20px;text-align: center;" placeholder="Enter the CityName">  
+
+            <button  onclick="HandleSearch()" style="border-radius: 20px;padding: 20px;" >🔎</button>
+        </div>
+
+
+        <div class="weather" id="weatherContainer">
+        <img  class="image" src="weather-icons/image-1.png">
+        </div>
+    </div>
+
+
+
+    <script>
+        async function getWeather(CityName) {
+            
+              let url = `https://api.openweathermap.org/data/2.5/weather?q=${CityName}&appid=7baedf95c394f45accb45ff5053d8092&units=metric`
+
+              try{
+                //Data From API
+                  
+                let response =    await   fetch(url)
+                let data    =    await   response.json()
+
+                console.log(data)
+
+                if(data.cod == "404"){
+                    // alert("City Not Found!");
+
+                    weatherContainer.innerHTML=`
+                    <div class="no-city">
+                    <img src="weather-icons/image.png">
+                    <h1>City Not Found!❌</h1>
+                    </div>
+                    `;
+                }
+
+                const weathercondition = data.weather[0].main;
+
+                let weathericon = ""
+
+                if(weathercondition==="Clear"){
+                    weathericon = "weather-icons/sun.png";
+                }
+                else if(weathercondition==="Clouds"){
+                    weathericon = "weather-icons/cloud.png"
+                }
+                 else if(weathercondition==="Rain"){
+                    weathericon = "weather-icons/rain.png"
+                }
+                 else if(weathercondition==="Snow"){
+                    weathericon = "weather-icons/snow.png"
+                }
+                 else if(weathercondition==="Thunderstorm"){
+                    weathericon = "weather-icons/storm.png"
+                }
+
+
+
+
+                //
+                if(data.cod == 200){
+                    document.querySelector(".weather").style.backgroundImage= "url('weather-icons/bg.png')";
+                    const WeatherContainer = document.getElementById("weatherContainer")
+
+             
+                     WeatherContainer.innerHTML = `
+                     <div class="display">
+                        <h2>City Name:     ${data.name}</h2>
+                        <img src="${weathericon}" class="icon">
+                     </div>
+
+                     
+                     <div class="hum">
+                        <div class="class">
+                            <img src="weather-icons/humidity.png">
+                        <h3>Humidity:${data.main.humidity}%</h3>
+                        </div>
+                        <div class="classe">
+                            <img src="weather-icons/temp.png">
+                        <h3>Temperature:${data.main.temp}°C</h3>
+                        </div>
+                     </div>
+                    <div class="mid">
+                        <img src="weather-icons/wind.png">
+                        <h3>Windspeed:${data.wind.speed}</h3>
+                    </div>
+                    <div class="para">
+                     <p>Weather Description:${data.weather[0].description}</p>
+                     </div>
+                     `;
+
+
+                }
+
+
+              }catch(error){
+                    console.log("Error Fetching Movie " , error)
+              }
+
+
+        }
+
+
+
+
+
+        function HandleSearch(){
+            const CityName = document.getElementById("weatherInput").value
+
+
+            if(CityName){
+                getWeather(CityName)
+            }else{
+                alert("Please Enter City Name")
+            }
+
+
+
+        
+        }
+
+
+
+
+
+
+    </script>
+
+
+
+
+   
+
+    
+    
+    
+</body>
+</html>
